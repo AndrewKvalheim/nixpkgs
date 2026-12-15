@@ -2,14 +2,14 @@
   lib,
   stdenv,
   fetchFromGitHub,
-  gradle,
+  gradle_9,
   makeWrapper,
   jre,
   javaOpts ? "-Xms16g -Xmx16g",
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "photon-geocoder";
-  version = "1.1.0";
+  version = "1.3.0";
   strictDeps = true;
   __structuredAttrs = true;
 
@@ -17,7 +17,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "komoot";
     repo = "photon";
     tag = finalAttrs.version;
-    hash = "sha256-li7kCETzsRceWB2033bZkg2s4r0nBjFSiBRny6DA8DY=";
+    hash = "sha256-YdslNzQ5e81rZeHNDG5U5mE2xBXlch4bh2COtBMREc0=";
   };
 
   # gitHashProvider relies on git history being available in src
@@ -27,11 +27,11 @@ stdenv.mkDerivation (finalAttrs: {
   '';
 
   nativeBuildInputs = [
-    gradle
+    gradle_9
     makeWrapper
   ];
 
-  mitmCache = gradle.fetchDeps {
+  mitmCache = gradle_9.fetchDeps {
     inherit (finalAttrs) pname;
     data = ./deps.json;
   };
