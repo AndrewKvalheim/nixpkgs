@@ -55,7 +55,8 @@ stdenv.mkDerivation (finalAttrs: {
       cp target/${jarName} $out/share/photon
 
       makeWrapper ${lib.getExe jre} $out/bin/photon \
-        --add-flags "${javaOpts} -jar $out/share/photon/${jarName}"
+        --set-default JAVA_OPTS ${lib.escapeShellArg javaOpts} \
+        --add-flags "\$JAVA_OPTS -jar $out/share/photon/${jarName}"
     '';
 
   meta = {
